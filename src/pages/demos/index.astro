@@ -1,108 +1,17 @@
 ---
-import BaseHead from '../../components/BaseHead.astro';
-import Footer from '../../components/Footer.astro';
-import Header from '../../components/Header.astro';
+import Page from '../../layouts/Page.astro';
+import Arrow from '../../components/Arrow.astro';
+import WorkList from '../../components/WorkList.astro';
 import { SITE_TITLE } from '../../consts';
-import { getCollection } from 'astro:content';
+import { getPortfolio } from '../../lib/portfolio';
 
-const iframeDemos = (await getCollection('demos')).map((d) => ({
-	id: d.id,
-	title: d.data.title,
-	description: d.data.description,
-	image: d.data.image as string | undefined,
-	href: d.data.external ? d.data.url : `/demos/${d.id}/`,
-	external: d.data.external,
-	sortOrder: d.data.sortOrder,
-}));
-const externalDemos = (await getCollection('externalProjects')).map((p) => ({
-	id: p.id,
-	title: p.data.title,
-	description: p.data.description,
-	image: undefined as string | undefined,
-	href: p.data.demoUrl,
-	external: true,
-	sortOrder: p.data.sortOrder,
-}));
-const demos = [...iframeDemos, ...externalDemos].sort(
-	(a, b) => a.sortOrder - b.sortOrder,
-);
+const { demos } = await getPortfolio();
 ---
 
-<!doctype html>
-<html lang="en">
-	<head>
-		<BaseHead title={`Demos - ${SITE_TITLE}`} description="Interactive demos." />
-		<style>
-			main {
-				max-width: min(1080px, calc(100% - 2em));
-			}
-			ul {
-				display: flex;
-				flex-wrap: wrap;
-				gap: 2rem;
-				list-style-type: none;
-				margin: 0;
-				padding: 0;
-			}
-			ul li {
-				width: calc(50% - 1rem);
-			}
-			ul li a {
-				display: block;
-				text-decoration: none;
-				padding: 1em;
-				border: 1px solid rgb(var(--gray-light));
-				border-radius: 8px;
-				transition: 0.2s ease;
-			}
-			ul li a:hover {
-				box-shadow: var(--box-shadow);
-			}
-			.title {
-				margin: 0;
-				color: rgb(var(--black));
-				line-height: 1.2;
-			}
-			.description {
-				margin: 0.5em 0 0;
-				color: rgb(var(--gray));
-				font-size: 0.9em;
-			}
-			.preview {
-				width: 100%;
-				border-radius: 4px;
-				margin-bottom: 0.5em;
-			}
-			@media (max-width: 720px) {
-				ul li {
-					width: 100%;
-				}
-			}
-		</style>
-	</head>
-	<body>
-		<Header />
-		<main>
-			<h1>Demos</h1>
-			<section>
-				<ul>
-					{
-						demos.map((demo) => (
-							<li>
-								<a
-									href={demo.href}
-									{...(demo.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-								>
-									{demo.image && <img class="preview" src={demo.image} alt={demo.title} />}
-									<h4 class="title">{demo.title}</h4>
-									{demo.description && <p class="description">{demo.description}</p>}
-								</a>
-							</li>
-						))
-					}
-				</ul>
-			</section>
-		</main>
-		<Footer />
-	</body>
-</html>
+<Page title={`Demos - ${SITE_TITLE}`} description="Interactive demos.">
+	<div class="page-heading">
+		<h1>Demos</h1>
+		<a class="action" href="/projects/">All projects <Arrow /></a>
+	</div>
+	<WorkList items={demos} />
+</Page>

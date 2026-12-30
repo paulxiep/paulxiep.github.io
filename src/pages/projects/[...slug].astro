@@ -1,23 +1,22 @@
 ---
-import { type CollectionEntry, getCollection, render } from 'astro:content';
+import type { InferGetStaticPropsType } from 'astro';
+import { render } from 'astro:content';
 import ProjectPage from '../../layouts/ProjectPage.astro';
+import { getPortfolio } from '../../lib/portfolio';
 
 export async function getStaticPaths() {
-	const githubProjects = await getCollection('projects');
-	const externalProjects = await getCollection('externalProjects');
-	return [...githubProjects, ...externalProjects].map((project) => ({
-		params: { slug: project.id },
-		props: project,
+	const { projects } = await getPortfolio();
+	return projects.map(({ entry, demo }) => ({
+		params: { slug: entry.id },
+		props: { entry, demo },
 	}));
 }
-type Props =
-	| CollectionEntry<'projects'>
-	| CollectionEntry<'externalProjects'>;
 
-const project = Astro.props;
-const { Content } = await render(project);
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+const { entry, demo } = Astro.props;
+const { Content } = await render(entry);
 ---
 
-<ProjectPage {...project.data}>
+<ProjectPage project={entry} demo={demo}>
 	<Content />
 </ProjectPage>

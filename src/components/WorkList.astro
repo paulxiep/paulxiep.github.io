@@ -1,0 +1,78 @@
+---
+import type { WorkItem } from '../lib/portfolio';
+import Arrow from './Arrow.astro';
+import DemoLink from './DemoLink.astro';
+
+interface Props { items: WorkItem[]; showTags?: boolean }
+const { items, showTags } = Astro.props;
+---
+
+<ul>
+	{items.map(({ title, description, projectHref, demo, release, tags, image }) => (
+		<li>
+			<a class="name" href={projectHref ?? demo?.href}
+				target={!projectHref && demo?.external ? '_blank' : undefined}
+				rel={!projectHref && demo?.external ? 'noopener noreferrer' : undefined}>
+				{image && <img src={image} alt={title} />}
+				{title}
+			</a>
+			<div class="summary">
+				{description && <p>{description}</p>}
+				{showTags && tags && tags.length > 0 && (
+					<div class="topics">{tags.map((tag) => <span>{tag}</span>)}</div>
+				)}
+			</div>
+			<div class="launch">
+				{demo && <DemoLink demo={demo} title={title} />}
+				{release && <a class="action" href={release} target="_blank" rel="noopener noreferrer">Release <Arrow external /></a>}
+				{!demo && !release && (
+					<a class="action" href={projectHref} aria-label={`Read about ${title}`}>Read <Arrow /></a>
+				)}
+			</div>
+		</li>
+	))}
+</ul>
+
+<style>
+	ul { padding: 0; margin: 0; list-style: none; }
+	li {
+		position: relative;
+		display: grid;
+		grid-template-columns: 27.5% minmax(0, 1fr) 6rem;
+		column-gap: clamp(.8rem, 2vw, 1.5rem);
+		align-items: baseline;
+		border-top: 1px solid var(--line);
+		padding-block: 1.1rem;
+	}
+	.name {
+		color: var(--ink);
+		font-size: clamp(1rem, 1.8vw, 1.1875rem);
+		font-weight: 600;
+		line-height: 1.35;
+		letter-spacing: -.026em;
+		text-decoration: none;
+	}
+	.name::after { content: ''; position: absolute; inset: 0; }
+	.name:hover { color: var(--accent); text-decoration: underline; }
+	.name img { display: block; margin-bottom: .5rem; }
+	.summary:empty { display: none; }
+	p { color: var(--muted); font-size: clamp(.875rem, 1.5vw, 1rem); line-height: 1.48; text-wrap: pretty; }
+	.launch {
+		position: relative;
+		display: flex;
+		flex-direction: column;
+		align-items: end;
+		grid-column: 3;
+		grid-row: 1;
+		align-self: center;
+		justify-self: end;
+		margin-block: -.55rem;
+	}
+	.launch :global(.action) { min-height: 44px; white-space: nowrap; font-weight: 500; }
+	@media (max-width: 690px) {
+		li { grid-template-columns: 1fr auto; row-gap: .4rem; padding-block: 1rem; align-items: center; }
+		.launch { grid-column: 2; }
+		.launch :global(.action) { font-size: .8125rem; }
+		.summary { grid-column: 1 / -1; }
+	}
+</style>

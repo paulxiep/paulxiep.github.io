@@ -3,94 +3,117 @@ import { SITE_TITLE } from '../consts';
 import HeaderLink from './HeaderLink.astro';
 ---
 
-<header>
-	<nav>
-		<h2><a href="/">{SITE_TITLE}</a></h2>
-		<div class="internal-links">
-			<HeaderLink href="/">Home</HeaderLink>
-			<HeaderLink href="/projects">Projects</HeaderLink>
-			<HeaderLink href="/demos">Demos</HeaderLink>
-			<HeaderLink href="/blog">Blog</HeaderLink>
-			<HeaderLink href="/about">About</HeaderLink>
-		</div>
-		<div class="social-links">
-			<button id="theme-toggle" type="button" aria-label="Toggle dark mode">
-				<svg class="sun" viewBox="0 0 24 24" aria-hidden="true" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-					<circle cx="12" cy="12" r="4"></circle>
-					<path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
-				</svg>
-				<svg class="moon" viewBox="0 0 24 24" aria-hidden="true" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-					<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-				</svg>
-			</button>
-			<a href="https://www.linkedin.com/in/paulxiep/" target="_blank">
-				<span class="sr-only">Paul X on LinkedIn</span>
-				<svg viewBox="0 0 24 24" aria-hidden="true" width="32" height="32"
-					><path
-						fill="currentColor"
-						d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"
-					></path></svg
-				>
-			</a>
-			<a href="https://github.com/paulxiep" target="_blank">
-				<span class="sr-only">Paul X on GitHub</span>
-				<svg viewBox="0 0 16 16" aria-hidden="true" width="32" height="32"
-					><path
-						fill="currentColor"
-						d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z"
-					></path></svg
-				>
-			</a>
-		</div>
+<header class="masthead">
+	<a href="/" class="wordmark" aria-label={`${SITE_TITLE} home`}>{SITE_TITLE}</a>
+	<nav aria-label="Main">
+		<HeaderLink href="/projects/">Projects</HeaderLink>
+		<HeaderLink href="/blog/">Writing</HeaderLink>
+		<HeaderLink href="/demos/">Demos</HeaderLink>
+		<HeaderLink href="/about/">About</HeaderLink>
 	</nav>
+	<div class="profiles">
+		<a href="https://www.linkedin.com/in/paulxiep/" target="_blank" rel="noopener noreferrer" aria-label="Paul X on LinkedIn" title="Paul X on LinkedIn">
+			<svg viewBox="0 0 24 24" aria-hidden="true" width="32" height="32"
+				><path
+					fill="currentColor"
+					d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"
+				></path></svg
+			>
+		</a>
+		<a href="https://github.com/paulxiep" target="_blank" rel="noopener noreferrer" aria-label="Paul X on GitHub" title="Paul X on GitHub">
+			<svg viewBox="0 0 16 16" aria-hidden="true" width="32" height="32"
+				><path
+					fill="currentColor"
+					d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z"
+				></path></svg
+			>
+		</a>
+	</div>
+	<button id="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false">
+		<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+			<path class="moon" d="M20.7 14.1A9 9 0 0 1 9.9 3.3a8.7 8.7 0 1 0 10.8 10.8Z" />
+			<g class="sun">
+				<circle cx="12" cy="12" r="4.5" />
+				<path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
+			</g>
+		</svg>
+	</button>
 </header>
-<style>
-	header {
-		margin: 0;
-		padding: 0 1em;
-		background: rgb(var(--surface));
-		box-shadow: 0 2px 8px rgba(var(--black), 5%);
-		position: sticky;
-		top: 0;
-		z-index: 10;
-	}
-	h2 {
-		margin: 0;
-		font-size: 1em;
-	}
-
-	h2 a,
-	h2 a.active {
-		text-decoration: none;
-	}
-	nav {
-		display: flex;
-		align-items: center;
-		justify-content: space-between;
-	}
-	nav a {
-		padding: 0.55em 0.5em;
-		color: var(--black);
-		border-bottom: 3px solid transparent;
-		text-decoration: none;
-	}
-	nav a.active {
-		text-decoration: none;
-		border-bottom-color: var(--accent);
-	}
-	.social-links,
-	.social-links a {
-		display: flex;
-	}
-</style>
 
 <script>
-	document.getElementById('theme-toggle')?.addEventListener('click', () => {
-		const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
-		document.documentElement.dataset.theme = next;
-		localStorage.setItem('theme', next);
-		document.querySelectorAll('iframe').forEach((f) => {
-			try { f.contentWindow?.postMessage({ type: 'theme', value: next }, '*'); } catch {}
-		});
+	const toggle = document.getElementById('theme-toggle')!;
+	const root = document.documentElement;
+	toggle.setAttribute('aria-pressed', String(root.dataset.theme === 'dark'));
+	toggle.addEventListener('click', () => {
+		const theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+		root.dataset.theme = theme;
+		toggle.setAttribute('aria-pressed', String(theme === 'dark'));
+		try {
+			localStorage.setItem('theme', theme);
+		} catch {
+			// Storage may be unavailable in a private browsing context.
+		}
+		const demo = document.querySelector<HTMLIFrameElement>('iframe[data-base-url]');
+		if (demo) {
+			demo.contentWindow?.postMessage({ type: 'theme', value: theme }, new URL(demo.src).origin);
+		}
 	});
 </script>
+
+<style>
+	.masthead {
+		display: flex;
+		align-items: center;
+		gap: clamp(16px, 2.6vw, 34px);
+		min-height: 72px;
+		border-bottom: 1px solid var(--ink);
+	}
+	.wordmark {
+		font: 2rem/1 var(--serif);
+		letter-spacing: -.06em;
+		white-space: nowrap;
+		color: var(--ink);
+		text-decoration: none;
+		margin-right: auto;
+	}
+	nav, .profiles {
+		display: flex;
+		align-items: center;
+		gap: clamp(16px, 2.6vw, 34px);
+		font-size: clamp(.875rem, 1.55vw, 1rem);
+		font-weight: 500;
+	}
+	.profiles {
+		gap: .25rem;
+		padding-left: clamp(16px, 2.6vw, 34px);
+		background: linear-gradient(var(--line), var(--line)) left center / 1px 21px no-repeat;
+	}
+	.profiles a {
+		display: grid;
+		place-items: center;
+		width: 44px;
+		height: 44px;
+		color: var(--ink);
+	}
+	.profiles a:hover { color: var(--accent); }
+	button {
+		display: grid;
+		place-items: center end;
+		width: 44px;
+		height: 44px;
+		padding: 0 6px 0 0;
+		border: 0;
+		background: none;
+		color: inherit;
+		cursor: pointer;
+	}
+	button:hover, .wordmark:hover { color: var(--accent); }
+	.sun, :global([data-theme="dark"]) .moon { display: none; }
+	:global([data-theme="dark"]) .sun { display: inline; }
+	@media (max-width: 800px) {
+		.masthead { flex-wrap: wrap; gap: 0; padding-top: 4px; }
+		.wordmark { font-size: 1.8rem; }
+		nav { order: 1; width: 100%; justify-content: space-between; gap: 8px; }
+		.profiles { padding: 0; background: none; }
+	}
+</style>

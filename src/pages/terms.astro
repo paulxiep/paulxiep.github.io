@@ -1,82 +1,41 @@
 ---
-import BaseHead from '../components/BaseHead.astro';
-import Footer from '../components/Footer.astro';
-import Header from '../components/Header.astro';
+import Page from '../layouts/Page.astro';
 ---
 
-<html lang="en">
-	<head>
-		<BaseHead title="Terms of Service" description="Terms of Service for paulxie.com" />
-		<style>
-			.prose {
-				max-width: min(1080px, calc(100% - 2em));
-				margin: auto;
-				padding: 1em;
-				color: rgb(var(--gray-dark));
-			}
-			.prose h1 {
-				text-align: center;
-				margin-bottom: 0.5em;
-			}
-			.prose h2 {
-				border-bottom: 1px solid rgb(var(--gray-light));
-				padding-bottom: 0.3em;
-			}
-			.summary {
-				background: rgba(var(--gray-light), 0.3);
-				border-left: 3px solid rgb(var(--accent, var(--gray)));
-				padding: 1em 1.2em;
-				border-radius: 4px;
-				margin: 1.5em 0;
-			}
-			.summary p:first-child {
-				margin-top: 0;
-			}
-			.summary p:last-child {
-				margin-bottom: 0;
-			}
-		</style>
-	</head>
+<Page title="Terms of Service" description="Terms of Service for paulxie.com">
+	<article class="reading prose">
+		<h1>Terms of Service</h1>
+		<p><em>Last updated: May 7, 2026</em></p>
 
-	<body>
-		<Header />
-		<main>
-			<div class="prose">
-				<h1>Terms of Service</h1>
-				<p><em>Last updated: May 7, 2026</em></p>
+		<div class="summary">
+			<p><strong>Short version:</strong> paulxie.com is a personal portfolio. The demos are illustrative — use them for fun and exploration, not production work. If you sign in with Google, you're using your own Gemini API quota on your own account, so play nicely with Google's rules. Don't break things, don't try to abuse the site, and treat the demos as "as-is."</p>
+		</div>
 
-				<div class="summary">
-					<p><strong>Short version:</strong> paulxie.com is a personal portfolio. The demos are illustrative — use them for fun and exploration, not production work. If you sign in with Google, you're using your own Gemini API quota on your own account, so play nicely with Google's rules. Don't break things, don't try to abuse the site, and treat the demos as "as-is."</p>
-				</div>
+		<h2>The service</h2>
+		<p>paulxie.com is a personal portfolio and project showcase. It hosts blog posts, project descriptions, and a few interactive client-side demos. There are no user accounts on the site itself.</p>
 
-				<h2>The service</h2>
-				<p>paulxie.com is a personal portfolio and project showcase. It hosts blog posts, project descriptions, and a few interactive client-side demos. There are no user accounts on the site itself.</p>
+		<h2>Using the demos</h2>
+		<p>Some demos let you sign in with Google so they can call the Gemini API on your behalf, using your own quota. By signing in you agree that:</p>
+		<ul>
+			<li>You're responsible for the prompts and files you submit, and for any quota or charges on your Google account.</li>
+			<li>You'll follow Google's <a href="https://ai.google.dev/gemini-api/terms" target="_blank" rel="noopener">Gemini API Terms</a> and <a href="https://policies.google.com/terms/generative-ai/use-policy" target="_blank" rel="noopener">Generative AI Prohibited Use Policy</a>.</li>
+			<li>The demos call Google directly from your browser — we don't proxy, log, or store your prompts or results.</li>
+		</ul>
 
-				<h2>Using the demos</h2>
-				<p>Some demos let you sign in with Google so they can call the Gemini API on your behalf, using your own quota. By signing in you agree that:</p>
-				<ul>
-					<li>You're responsible for the prompts and files you submit, and for any quota or charges on your Google account.</li>
-					<li>You'll follow Google's <a href="https://ai.google.dev/gemini-api/terms" target="_blank" rel="noopener">Gemini API Terms</a> and <a href="https://policies.google.com/terms/generative-ai/use-policy" target="_blank" rel="noopener">Generative AI Prohibited Use Policy</a>.</li>
-					<li>The demos call Google directly from your browser — we don't proxy, log, or store your prompts or results.</li>
-				</ul>
+		<h2>Don'ts</h2>
+		<ul>
+			<li>No unlawful use, and no using the demos in ways Google's Gemini terms forbid.</li>
+			<li>No trying to break, abuse, or gain unauthorized access to the site or anyone else's account.</li>
+			<li>No reusing site content beyond what the relevant open-source licenses permit.</li>
+		</ul>
 
-				<h2>Don'ts</h2>
-				<ul>
-					<li>No unlawful use, and no using the demos in ways Google's Gemini terms forbid.</li>
-					<li>No trying to break, abuse, or gain unauthorized access to the site or anyone else's account.</li>
-					<li>No reusing site content beyond what the relevant open-source licenses permit.</li>
-				</ul>
+		<h2>Intellectual property</h2>
+		<p>Site content (text, code, graphics, logos) belongs to Paul Rachapong Chirarattananon unless stated otherwise. Open-source projects are covered by their own licenses.</p>
 
-				<h2>Intellectual property</h2>
-				<p>Site content (text, code, graphics, logos) belongs to Paul Rachapong Chirarattananon unless stated otherwise. Open-source projects are covered by their own licenses.</p>
+		<h2>As-is, no warranty</h2>
+		<p>The site and demos are provided "as is" — they're illustrative projects, not production software. We don't guarantee they'll be uninterrupted, accurate, or error-free, and we make no warranty about outputs from the Gemini API. To the fullest extent permitted by law, we're not liable for indirect or consequential damages arising from your use of the site, including any quota or charges incurred against your Google account.</p>
 
-				<h2>As-is, no warranty</h2>
-				<p>The site and demos are provided "as is" — they're illustrative projects, not production software. We don't guarantee they'll be uninterrupted, accurate, or error-free, and we make no warranty about outputs from the Gemini API. To the fullest extent permitted by law, we're not liable for indirect or consequential damages arising from your use of the site, including any quota or charges incurred against your Google account.</p>
-
-				<h2>Changes &amp; contact</h2>
-				<p>We may update these terms; changes will be posted here with a new revision date. Continued use means you accept them. Questions: <a href="mailto:paulxiep@outlook.com">paulxiep@outlook.com</a>.</p>
-			</div>
-		</main>
-		<Footer />
-	</body>
-</html>
+		<h2>Changes &amp; contact</h2>
+		<p>We may update these terms; changes will be posted here with a new revision date. Continued use means you accept them. Questions: <a href="mailto:paulxiep@outlook.com">paulxiep@outlook.com</a>.</p>
+	</article>
+</Page>

@@ -1,0 +1,14 @@
+---
+import type { DemoLink } from '../lib/portfolio';
+import Arrow from './Arrow.astro';
+
+interface Props { demo: DemoLink; title: string }
+const { demo, title } = Astro.props;
+const label = demo.external ? 'Open app' : 'Try demo';
+---
+
+<a class="action" href={demo.href} aria-label={`${label} — ${title}`}
+	target={demo.external ? '_blank' : undefined}
+	rel={demo.external ? 'noopener noreferrer' : undefined}>
+	{label} <Arrow external={demo.external} />
+</a>

@@ -1,109 +1,68 @@
 ---
 import type { CollectionEntry } from 'astro:content';
-import BaseHead from '../components/BaseHead.astro';
-import Footer from '../components/Footer.astro';
-import Header from '../components/Header.astro';
+import Arrow from '../components/Arrow.astro';
+import DemoLink from '../components/DemoLink.astro';
+import Page from './Page.astro';
+import type { DemoLink as Demo } from '../lib/portfolio';
 import { projectSchema } from '../lib/schema';
 
-type Props =
-	| CollectionEntry<'projects'>['data']
-	| CollectionEntry<'externalProjects'>['data'];
+interface Props {
+	project: CollectionEntry<'projects'> | CollectionEntry<'externalProjects'>;
+	demo?: Demo;
+}
 
-const { title, description, tags } = Astro.props;
-const repo = 'repo' in Astro.props ? Astro.props.repo : undefined;
-const closedSource = 'closedSource' in Astro.props ? Astro.props.closedSource : false;
-const demoUrl = 'demoUrl' in Astro.props ? Astro.props.demoUrl : undefined;
-const heroImage = 'heroImage' in Astro.props ? Astro.props.heroImage : undefined;
-const canonical = 'canonical' in Astro.props ? Astro.props.canonical : undefined;
-
-const canonicalURL = canonical ? new URL(canonical) : new URL(Astro.url.pathname, Astro.site);
-const heroImageURL = heroImage ? new URL(heroImage.src, Astro.site) : undefined;
+const { project, demo } = Astro.props;
+const { title, description, tags, canonical, closedSource } = project.data;
+const repo = 'repo' in project.data ? project.data.repo : undefined;
+const release = 'release' in project.data ? project.data.release : undefined;
+const heroImage = 'heroImage' in project.data ? project.data.heroImage : undefined;
 const jsonLd = projectSchema({
-	url: canonicalURL,
+	url: new URL(canonical ?? Astro.url.pathname, Astro.site),
 	title,
 	description,
 	repo,
-	demoUrl,
-	image: heroImageURL,
+	demoUrl: demo && new URL(demo.href, Astro.site).href,
+	image: heroImage && new URL(heroImage.src, Astro.site).href,
 	keywords: tags,
 });
 ---
 
-<html lang="en">
-	<head>
-		<BaseHead
-			title={title}
-			description={description}
-			image={heroImage}
-			jsonLd={jsonLd}
-			canonical={canonical}
-		/>
-		<style>
-			main {
-				width: calc(100% - 2em);
-				max-width: 100%;
-				margin: 0;
-			}
-			.prose {
-				max-width: min(1080px, calc(100% - 2em));
-				margin: auto;
-				padding: 1em;
-				color: rgb(var(--gray-dark));
-			}
-			.title {
-				margin-bottom: 1em;
-				padding: 1em 0;
-				text-align: center;
-				line-height: 1;
-			}
-			.title h1 {
-				margin: 0 0 0.5em 0;
-			}
-			.meta {
-				color: rgb(var(--gray));
-				margin-bottom: 0.5em;
-			}
-			.meta a {
-				color: var(--accent);
-			}
-			.tags {
-				display: flex;
-				gap: 0.5em;
-				justify-content: center;
-				flex-wrap: wrap;
-				margin-top: 0.5em;
-			}
-			.tag {
-				background: rgb(var(--gray-light));
-				color: rgb(var(--gray-dark));
-				padding: 0.2em 0.6em;
-				border-radius: 4px;
-				font-size: 0.85em;
-			}
-		</style>
-	</head>
+<Page title={title} description={description} image={heroImage} canonical={canonical} jsonLd={jsonLd}>
+	<div class="project">
+		<nav class="actions" aria-label="Project links">
+			<a class="action back" href="/projects/"><Arrow back /> All projects</a>
+			{demo && <DemoLink demo={demo} title={title} />}
+			{repo && <a class="action" href={repo} target="_blank" rel="noopener noreferrer">View on GitHub <Arrow external /></a>}
+			{release && <a class="action" href={release} target="_blank" rel="noopener noreferrer">Release <Arrow external /></a>}
+			{!repo && closedSource && <span class="meta">🔒 Source code is private</span>}
+		</nav>
+		<header>
+			<h1>{title}</h1>
+			{description && <p>{description}</p>}
+			{tags.length > 0 && <div class="topics">{tags.map((tag) => <span>{tag}</span>)}</div>}
+		</header>
+		<article class="prose">
+			<slot />
+		</article>
+	</div>
+</Page>
 
-	<body>
-		<Header />
-		<main>
-			<article>
-				<div class="prose">
-					<div class="title">
-						<h1>{title}</h1>
-						<p>{description}</p>
-						{repo && <p class="meta"><a href={repo} target="_blank">View on GitHub</a></p>}
-						{!repo && closedSource && <p class="meta">🔒 Source code is private</p>}
-						{tags.length > 0 && (
-							<div class="tags">
-								{tags.map((tag) => <span class="tag">{tag}</span>)}
-							</div>
-						)}
-						<hr />
-					</div>
-					<slot />
-				</div>
-			</article>
-		</main>
-		<Footer />
-	</body>
-</html>
+<style>
+	.project { margin-block: 1.75rem; }
+	.actions { gap: .5rem 1.45rem; margin-bottom: 1.25rem; }
+	header {
+		padding-bottom: 1.5rem;
+		margin-bottom: 1.65rem;
+		border-bottom: 1px solid var(--line);
+	}
+	header p { margin-top: .75rem; color: var(--text); font-size: 1.125rem; }
+	.back { margin-right: auto; }
+	.prose { font: 1.0625rem/1.68 var(--sans); }
+	.prose :global(h1) { font-size: clamp(2.125rem, 4.5vw, 3.25rem); }
+	@media (max-width: 690px) {
+		.project { margin-block: .875rem; }
+		.actions { gap: .25rem 1rem; }
+		.back { width: 100%; }
+		.prose { font-size: 1rem; }
+	}
+</style>
